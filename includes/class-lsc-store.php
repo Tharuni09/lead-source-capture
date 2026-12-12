@@ -115,6 +115,13 @@ class LSC_Store {
 		return $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$t} ORDER BY id DESC LIMIT %d OFFSET %d", $limit, $offset ), ARRAY_A );
 	}
 
+	/** All leads saved since a UTC datetime, oldest first. */
+	public static function rows_since( $since_utc ) {
+		global $wpdb;
+		$t = self::table();
+		return $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$t} WHERE created_at >= %s ORDER BY id ASC", $since_utc ), ARRAY_A );
+	}
+
 	/** Lead counts by channel, for the summary row. */
 	public static function by_channel() {
 		global $wpdb;
