@@ -1,0 +1,10 @@
+{
+  "name": "lead-source-capture",
+  "private": true,
+  "scripts": {
+    "test": "node tests/lsc.test.js && node tests/lsc.dom.test.js && php tests/attribution.test.php"
+  },
+  "devDependencies": {
+    "jsdom": "^24.0.0"
+  }
+}
