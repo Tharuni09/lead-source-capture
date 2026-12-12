@@ -4,6 +4,8 @@ A WordPress plugin that tells a small business **which ad, campaign and keyword 
 
 Most small-business sites lose this data. A visitor clicks an ad, browses three pages, then fills in the contact form. By then the `gclid` and UTM tags are gone from the URL, so the lead arrives as an anonymous email. Lead Source Capture fixes that.
 
+![Lead Sources screen](docs/lead-sources-admin.png)
+
 ## What it does
 
 - **Remembers the source** of each visitor: Google, Microsoft, Meta, TikTok and LinkedIn click IDs (`gclid`, `gbraid`, `wbraid`, `msclkid`, `fbclid`, `ttclid`, `li_fat_id`), all UTM tags, landing page and referrer.
@@ -55,7 +57,7 @@ npm install
 npm test   # JS unit tests, browser behavior tests (jsdom), PHP attribution tests
 ```
 
-Tested on WordPress (SQLite) with PHP 8.3 and Contact Form 7: four test leads covering hidden fields, cookie fallback, a direct visit and an HTML/formula injection attempt.
+Tested end to end in headless Chrome on WordPress with PHP 8.3 and Contact Form 7: a Google Ads click that browses to another page before converting, a direct visit, an organic Bing visitor who returns days later through a Microsoft Ads click (first touch and last touch kept separately), and a Facebook share. Also tested with an HTML and spreadsheet-formula injection attempt.
 
 ## Roadmap
 

@@ -103,7 +103,7 @@ class LSC_Admin {
 						<td><strong><?php echo esc_html( $r['channel'] ); ?></strong></td>
 						<td><?php echo esc_html( $r['utm_campaign'] ); ?></td>
 						<td><?php echo esc_html( $r['utm_term'] ); ?></td>
-						<td><code style="font-size:11px"><?php echo esc_html( strlen( $r['click_id'] ) > 28 ? substr( $r['click_id'], 0, 28 ) . '…' : $r['click_id'] ); ?></code></td>
+						<td><?php if ( $r['click_id'] ) : ?><code style="font-size:11px"><?php echo esc_html( strlen( $r['click_id'] ) > 28 ? substr( $r['click_id'], 0, 28 ) . '…' : $r['click_id'] ); ?></code><?php endif; ?></td>
 						<td><?php echo esc_html( $r['first_channel'] ); ?></td>
 					</tr>
 				<?php endforeach; ?>
